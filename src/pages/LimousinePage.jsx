@@ -2,27 +2,37 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Sparkles,
-  ShieldCheck,
   Volume2,
   Wind,
   DoorClosed,
   Wifi,
   Wine,
-  Gauge,
-  Sliders,
   ChevronRight,
   ArrowUpRight,
   Check,
   Compass,
   PhoneCall
 } from 'lucide-react'
+import { useCurrency } from '@/context/CurrencyContext'
+import { useGarage } from '@/context/GarageContext'
+import { usePageTitle } from '@/utils/usePageTitle'
 import { cn } from "@/lib/utils"
 
 export default function LimousinePage() {
+  usePageTitle('Mercedes-Maybach Limousine')
+  const { formatPrice } = useCurrency()
+  const { submitBooking } = useGarage()
   const [selectedModel, setSelectedModel] = useState(0)
   const [activeAtmosphere, setActiveAtmosphere] = useState('presidential')
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false)
   const [formSubmitted, setFormSubmitted] = useState(false)
+  const [formData, setFormData] = useState({
+    modelName: 'Mercedes-Maybach S 680 (V12 Biturbo)',
+    fullName: '',
+    phone: '',
+    city: '',
+    experience: 'Private Atelier Visit',
+  })
 
   const limousineModels = [
     {
@@ -30,7 +40,7 @@ export default function LimousinePage() {
       name: "Mercedes-Maybach S 680",
       badge: "V12 Biturbo Flagship",
       tagline: "The Zenith of Aristocratic Opulence",
-      price: "₹ 3,44,00,000",
+      priceInr: 34400000,
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5hDA-FS8tRGQAsRgbTrr_0NUj3siZ4Ix_uHhEzUbpMUkuZvMt3qiJHAA&s=10",
       specs: {
         engine: "5,980 cc V12 Biturbo",
@@ -52,7 +62,7 @@ export default function LimousinePage() {
       name: "Mercedes-Maybach EQS 680",
       badge: "100% Electric Ultra-Luxury",
       tagline: "Silent Grandeur for a Conscious Era",
-      price: "₹ 2,25,00,000",
+      priceInr: 22500000,
       image: "https://www.mercedes-benz.co.in/content/dam/hq/passengercars/cars/s-class/mercedes-maybach-s-class-z223-pi/overview/interior/10-2022/images/mercedes-maybach-s-class-z223-interior-hotspot-5000x2500-10-2022.jpg?im=Resize,width=1920",
       specs: {
         engine: "Dual Permanently Synchronous Motors",
@@ -74,7 +84,7 @@ export default function LimousinePage() {
       name: "Maybach Haute Voiture",
       badge: "Limited Edition (1 of 150)",
       tagline: "Haute Couture Transformed Into Automotive Art",
-      price: "Price Upon Application",
+      priceInr: null,
       image: "https://www.mercedes-benz.co.uk/content/dam/hq/passengercars/cars/s-class/mercedes-maybach-s-class-z223-pi/overview/specialedition/10-2022/images/mercedes-maybach-s-class-z223-specialedition-haute-voiture-01-1884x1884-10-2022.jpg",
       specs: {
         engine: "Handcrafted 6.0L V12 Biturbo",
@@ -188,8 +198,8 @@ export default function LimousinePage() {
           />
           {/* Dark top vignette for header and title legibility */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent pointer-events-none" />
-          {/* White fade towards the bottom of hero section image */}
-          <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-white via-white/70 to-transparent pointer-events-none" />
+          {/* Theme-aware fade towards the bottom of hero section image */}
+          <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#fcfcfd] via-[#fcfcfd]/70 dark:from-[#060606] dark:via-[#060606]/70 to-transparent pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center text-white mt-12">
@@ -296,7 +306,7 @@ export default function LimousinePage() {
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white">
                 <div>
                   <p className="text-xs uppercase tracking-widest text-white/60 font-michroma mb-1">Starting From</p>
-                  <p className="text-3xl font-michroma font-bold text-amber-300">{activeModelData.price}</p>
+                  <p className="text-3xl font-michroma font-bold text-amber-300">{formatPrice(activeModelData.priceInr)}</p>
                 </div>
                 <div className="hidden sm:block text-right">
                   <p className="text-xs uppercase tracking-widest text-white/60 font-michroma">Production</p>
@@ -668,8 +678,16 @@ export default function LimousinePage() {
                   </div>
 
                   <form
-                    onSubmit={(e) => {
+                    onSubmit={async (e) => {
                       e.preventDefault()
+                      await submitBooking({
+                        type: 'VIP Maybach Commission',
+                        modelName: formData.modelName,
+                        fullName: formData.fullName,
+                        phone: formData.phone,
+                        city: formData.city,
+                        experience: formData.experience,
+                      })
                       setFormSubmitted(true)
                     }}
                     className="space-y-4"
@@ -678,7 +696,11 @@ export default function LimousinePage() {
                       <label className="text-xs uppercase font-michroma tracking-wider text-zinc-500 dark:text-zinc-400 block mb-1.5">
                         Selected Limousine
                       </label>
-                      <select className="w-full px-4 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-amber-500 font-michroma">
+                      <select
+                        value={formData.modelName}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, modelName: e.target.value }))}
+                        className="w-full px-4 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-amber-500 font-michroma"
+                      >
                         <option>Mercedes-Maybach S 680 (V12 Biturbo)</option>
                         <option>Mercedes-Maybach EQS 680 (Electric)</option>
                         <option>Maybach Haute Voiture Limited Edition</option>
@@ -693,6 +715,8 @@ export default function LimousinePage() {
                         </label>
                         <input
                           required
+                          value={formData.fullName}
+                          onChange={(e) => setFormData((prev) => ({ ...prev, fullName: e.target.value }))}
                           placeholder="Lord / Lady / Dr."
                           className="w-full px-4 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-amber-500"
                         />
@@ -704,6 +728,8 @@ export default function LimousinePage() {
                         <input
                           required
                           type="tel"
+                          value={formData.phone}
+                          onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
                           placeholder="+91 98765 43210"
                           className="w-full px-4 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-amber-500"
                         />
@@ -716,6 +742,8 @@ export default function LimousinePage() {
                       </label>
                       <input
                         required
+                        value={formData.city}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, city: e.target.value }))}
                         placeholder="Mumbai / Delhi / Bengaluru"
                         className="w-full px-4 py-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 text-sm focus:outline-none focus:border-amber-500"
                       />
@@ -727,11 +755,23 @@ export default function LimousinePage() {
                       </label>
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <label className="flex items-center gap-2 p-2.5 rounded-lg border border-black/5 dark:border-white/5 bg-zinc-50 dark:bg-zinc-900/50 cursor-pointer">
-                          <input type="radio" name="exp" defaultChecked className="accent-amber-500" />
+                          <input
+                            type="radio"
+                            name="exp"
+                            checked={formData.experience === 'Private Atelier Visit'}
+                            onChange={() => setFormData((prev) => ({ ...prev, experience: 'Private Atelier Visit' }))}
+                            className="accent-amber-500"
+                          />
                           <span>Private Atelier Visit</span>
                         </label>
                         <label className="flex items-center gap-2 p-2.5 rounded-lg border border-black/5 dark:border-white/5 bg-zinc-50 dark:bg-zinc-900/50 cursor-pointer">
-                          <input type="radio" name="exp" className="accent-amber-500" />
+                          <input
+                            type="radio"
+                            name="exp"
+                            checked={formData.experience === 'Chauffeur Home Demo'}
+                            onChange={() => setFormData((prev) => ({ ...prev, experience: 'Chauffeur Home Demo' }))}
+                            className="accent-amber-500"
+                          />
                           <span>Chauffeur Home Demo</span>
                         </label>
                       </div>
