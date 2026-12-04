@@ -59,7 +59,7 @@ const Navbar = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="fixed top-0 left-0 w-full z-[60] flex items-center h-24 px-6 lg:px-10 bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-black/10 dark:border-white/5 transition-colors duration-500"
+        className="fixed top-0 left-0 w-full z-[60] flex items-center h-24 px-6 lg:px-10 bg-white dark:bg-black/95 backdrop-blur-md shadow-sm dark:shadow-none border-b border-zinc-200/80 dark:border-white/10 transition-colors duration-500"
       >
         {/* Left: Navigation Links */}
         <div className="flex-1 hidden lg:flex items-center gap-8 xl:gap-10">
@@ -67,7 +67,7 @@ const Navbar = () => {
             <button 
               key={item} 
               onMouseEnter={() => setActiveMenu(item)}
-              className="text-sm xl:text-base font-medium tracking-wider text-zinc-700 hover:text-black dark:text-white/70 dark:hover:text-white transition-colors flex items-center gap-1 group h-full"
+              className="text-sm xl:text-base font-medium tracking-wider text-zinc-800 hover:text-black dark:text-white/70 dark:hover:text-white transition-colors flex items-center gap-1 group h-full"
             >
               {item}
               <motion.div
@@ -105,7 +105,7 @@ const Navbar = () => {
             </span>
           </div>
           
-          <div className="flex items-center gap-4 lg:gap-6 border-l border-black/10 dark:border-white/10 pl-5 lg:pl-8">
+          <div className="flex items-center gap-4 lg:gap-6 border-l border-zinc-200 dark:border-white/10 pl-5 lg:pl-8">
             <button 
               aria-label="Search"
               className="text-zinc-700 hover:text-black dark:text-white/70 dark:hover:text-white transition-colors"
@@ -127,12 +127,12 @@ const Navbar = () => {
           </div>
 
           {/* Theme Change Button */}
-          <div className="flex items-center border-l border-black/10 dark:border-white/10 pl-5 lg:pl-6">
+          <div className="flex items-center border-l border-zinc-200 dark:border-white/10 pl-5 lg:pl-6">
             <button
               onClick={toggleTheme}
               aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
               title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}
-              className="relative flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/15 bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-zinc-800 dark:text-amber-300 transition-all duration-300 group shadow-sm"
+              className="relative flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-white/15 bg-zinc-100 hover:bg-zinc-200/80 dark:bg-white/10 dark:hover:bg-white/20 text-zinc-800 dark:text-amber-300 transition-all duration-300 group shadow-sm"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {isDark ? (
@@ -169,8 +169,8 @@ const Navbar = () => {
           </div>
 
           {/* User / Login */}
-          <div className="flex items-center gap-3 lg:gap-4 border-l border-black/10 dark:border-white/10 pl-5 lg:pl-8 cursor-pointer group">
-            <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center group-hover:bg-black/10 dark:group-hover:bg-white/20 transition-colors">
+          <div className="flex items-center gap-3 lg:gap-4 border-l border-zinc-200 dark:border-white/10 pl-5 lg:pl-8 cursor-pointer group">
+            <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-zinc-100 dark:bg-white/10 flex items-center justify-center group-hover:bg-zinc-200/80 dark:group-hover:bg-white/20 transition-colors">
               <User size={20} strokeWidth={1.5} className="text-zinc-800 dark:text-white" />
             </div>
             <div className="hidden sm:flex flex-col text-left">

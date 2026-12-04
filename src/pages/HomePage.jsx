@@ -136,18 +136,18 @@ export default function HomePage() {
   })
 
   return (
-    <div className="relative bg-black min-h-screen">
+    <div className="relative bg-[#fcfcfd] dark:bg-black text-zinc-900 dark:text-white min-h-screen transition-colors duration-500">
       {isLoading && (
-        <div className="fixed inset-0 bg-black flex items-center justify-center z-[100]">
+        <div className="fixed inset-0 bg-white dark:bg-black flex items-center justify-center z-[100] transition-colors duration-500">
           <div className="text-center">
-            <div className="w-48 h-1 bg-white/10 rounded-full overflow-hidden mb-4">
+            <div className="w-48 h-1 bg-zinc-200 dark:bg-white/10 rounded-full overflow-hidden mb-4">
               <motion.div
-                className="h-full bg-white shadow-[0_0_15px_rgba(255,255,255,0.5)]"
+                className="h-full bg-zinc-900 dark:bg-white shadow-[0_0_15px_rgba(0,0,0,0.3)] dark:shadow-[0_0_15px_rgba(255,255,255,0.5)]"
                 initial={{ width: 0 }}
                 animate={{ width: `${progress}%` }}
               />
             </div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-michroma">Calibrating Light</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-zinc-500 dark:text-white/40 font-michroma">Calibrating Light</p>
           </div>
         </div>
       )}
@@ -155,9 +155,9 @@ export default function HomePage() {
       <div className={cn("relative w-full transition-opacity duration-1000", isLoading ? "opacity-0" : "opacity-100")}>
         {/* Main Cinematic Scroll Sequence */}
         <section ref={containerRef} className="h-[500vh] relative">
-          <div className="sticky top-0 h-screen w-full overflow-hidden z-0 bg-black">
+          <div className="sticky top-0 h-screen w-full overflow-hidden z-0 bg-white dark:bg-black transition-colors duration-500">
             {/* Background Depth Gradient */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)] z-0" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.03)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)] z-0" />
 
             <motion.canvas
               ref={canvasRef}
@@ -172,14 +172,14 @@ export default function HomePage() {
                 className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none"
               >
                 <div>
-                  <h1 className="text-8xl font-black tracking-tighter mb-4 text-glow font-michroma">THE EQE</h1>
-                  <p className="text-sm tracking-[0.5em] text-white/50 uppercase">Electric Intelligence. Engineered.</p>
+                  <h1 className="text-8xl font-black tracking-tighter mb-4 text-glow font-michroma text-white">THE EQE</h1>
+                  <p className="text-sm tracking-[0.5em] text-white/70 uppercase">Electric Intelligence. Engineered.</p>
                 </div>
 
                 {/* Subtle Scroll Hint */}
-                <div className="absolute bottom-12 flex flex-col items-center gap-2 text-white/40">
+                <div className="absolute bottom-12 flex flex-col items-center gap-2 text-white/60">
                   <span className="text-[10px] tracking-[0.4em] uppercase font-michroma">Scroll to Illuminate</span>
-                  <div className="w-5 h-8 border border-white/20 rounded-full flex justify-center p-1">
+                  <div className="w-5 h-8 border border-white/40 rounded-full flex justify-center p-1">
                     <motion.div
                       animate={{ y: [0, 8, 0], opacity: [1, 0.3, 1] }}
                       transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
@@ -195,8 +195,8 @@ export default function HomePage() {
                 className="absolute inset-0 flex items-center justify-center text-center"
               >
                 <div>
-                  <h2 className="text-6xl font-bold tracking-tight mb-4 uppercase font-michroma">Silent Speed</h2>
-                  <p className="text-sm tracking-[0.4em] text-white/50 uppercase">The future of performance is quiet.</p>
+                  <h2 className="text-6xl font-bold tracking-tight mb-4 uppercase font-michroma text-white">Silent Speed</h2>
+                  <p className="text-sm tracking-[0.4em] text-white/70 uppercase">The future of performance is quiet.</p>
                 </div>
               </motion.div>
 
@@ -221,7 +221,7 @@ export default function HomePage() {
                         className="absolute inset-0 bg-white/30 blur-[180px] rounded-full -z-10"
                       />
 
-                      <h2 className="text-6xl md:text-8xl font-black italic leading-none font-michroma tracking-tight">
+                      <h2 className="text-6xl md:text-8xl font-black italic leading-none font-michroma tracking-tight text-white">
                         "LET THERE BE <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40 drop-shadow-[0_0_60px_rgba(255,255,255,0.4)]">LIGHT!"</span>
                       </h2>
@@ -237,7 +237,7 @@ export default function HomePage() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 2, duration: 2 }}
-                        className="max-w-xl mx-auto text-xs tracking-[0.5em] leading-relaxed text-white/40 uppercase"
+                        className="max-w-xl mx-auto text-xs tracking-[0.5em] leading-relaxed text-white/60 uppercase"
                       >
                         A revolutionary fusion of digitalization, <br /> electrification, and advanced LED design.
                       </motion.p>
@@ -250,16 +250,16 @@ export default function HomePage() {
         </section>
 
         {/* Content Sections - Pushing up with z-index to slide over the sticky car */}
-        <div className="relative z-20 bg-black shadow-[0_-50px_100px_rgba(0,0,0,0.9)]">
+        <div className="relative z-20 bg-[#fcfcfd] dark:bg-black text-zinc-900 dark:text-white shadow-[0_-50px_100px_rgba(0,0,0,0.06)] dark:shadow-[0_-50px_100px_rgba(0,0,0,0.9)] transition-colors duration-500">
           {/* Video Section */}
-          <section className="min-h-screen flex flex-col items-center justify-center py-40 px-10 text-white">
+          <section className="min-h-screen flex flex-col items-center justify-center py-40 px-10">
             <div className="max-w-6xl w-full">
               <div className="mb-16 text-center">
-                <h2 className="text-5xl font-black tracking-tighter mb-4 uppercase italic">Experience the Vision</h2>
-                <div className="w-20 h-1 bg-white mx-auto mb-8" />
+                <h2 className="text-5xl font-black tracking-tighter mb-4 uppercase italic text-zinc-900 dark:text-white font-michroma">Experience the Vision</h2>
+                <div className="w-20 h-1 bg-zinc-900 dark:bg-white mx-auto mb-8" />
               </div>
 
-              <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl group">
+              <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl bg-zinc-100 dark:bg-zinc-950 group">
                 <iframe
                   className="absolute inset-0 w-full h-full"
                   src="https://www.youtube.com/embed/KXaYogGftLI?autoplay=0&mute=1&loop=1&playlist=KXaYogGftLI"
@@ -273,23 +273,23 @@ export default function HomePage() {
           </section>
 
           {/* Features Section */}
-          <section className="relative z-20 min-h-screen bg-black py-40 px-10 border-t border-white/5">
+          <section className="relative z-20 min-h-screen bg-white dark:bg-black py-40 px-10 border-t border-black/10 dark:border-white/5 transition-colors duration-500">
             <div className="max-w-7xl mx-auto">
               <div className="mb-20">
-                <h2 className="text-4xl font-bold mb-4 tracking-tighter uppercase font-michroma">Future Forward</h2>
-                <p className="text-white/40 max-w-xl">Every detail of the EQE has been meticulously crafted to define the next generation of luxury electric mobility.</p>
+                <h2 className="text-4xl font-bold mb-4 tracking-tighter uppercase font-michroma text-zinc-900 dark:text-white">Future Forward</h2>
+                <p className="text-zinc-600 dark:text-white/40 max-w-xl">Every detail of the EQE has been meticulously crafted to define the next generation of luxury electric mobility.</p>
               </div>
               <CarouselSpacing />
 
               {/* 360 Interactive 3D Model & Color Picker */}
               <div className="mt-40">
                 <div className="text-center mb-12">
-                  <h3 className="text-2xl font-bold uppercase tracking-widest mb-2 font-michroma text-white/80">Interactive 3D Showroom</h3>
-                  <p className="text-xs text-white/30 uppercase tracking-[0.4em]">Explore the 2026 CLA Sedan EV</p>
+                  <h3 className="text-2xl font-bold uppercase tracking-widest mb-2 font-michroma text-zinc-900 dark:text-white/80">Interactive 3D Showroom</h3>
+                  <p className="text-xs text-zinc-500 dark:text-white/30 uppercase tracking-[0.4em]">Explore the 2026 CLA Sedan EV</p>
                 </div>
 
                 <div className="max-w-6xl mx-auto">
-                  <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-white/5 bg-zinc-950 shadow-2xl group">
+                  <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-black/10 dark:border-white/5 bg-zinc-100 dark:bg-zinc-950 shadow-2xl group">
                     <iframe
                       id="sketchfab-viewer"
                       title="2026 Mercedes-Benz CLA Sedan EV"
@@ -308,15 +308,6 @@ export default function HomePage() {
               </div>
             </div>
           </section>
-
-          <footer className="relative z-20 bg-black border-t border-white/5 py-20 px-10 text-center">
-            <img
-              src="https://assets.oneweb.mercedes-benz.com/plugin/hp-assets/latest/images/brands/mercedes-benz/logo-140years.webp"
-              alt="Mercedes-Benz"
-              className="h-12 w-auto mx-auto mb-8 object-contain opacity-40 hover:opacity-100 transition-opacity"
-            />
-            <p className="text-[10px] tracking-widest text-white/20 uppercase">© 2026 Mercedes-Benz AG. All Rights Reserved.</p>
-          </footer>
         </div>
       </div>
     </div>
@@ -420,8 +411,8 @@ function SketchfabConfigurator() {
   return (
     <div className="mt-12 flex flex-col items-center">
       <div className="flex flex-col items-center mb-8">
-        <span className="text-[10px] uppercase tracking-[0.5em] text-white/20 mb-2">Exterior Paint</span>
-        <span className="text-sm font-michroma text-white tracking-widest">{selectedColor}</span>
+        <span className="text-[10px] uppercase tracking-[0.5em] text-zinc-500 dark:text-white/30 mb-2">Exterior Paint</span>
+        <span className="text-sm font-michroma text-zinc-900 dark:text-white tracking-widest">{selectedColor}</span>
       </div>
       <div className="flex flex-wrap justify-center gap-6">
         {colors.map((color) => (
@@ -433,7 +424,7 @@ function SketchfabConfigurator() {
             <div
               className={cn(
                 "w-12 h-12 rounded-full border p-1 transition-all duration-500",
-                selectedColor === color.name ? "border-white scale-110" : "border-white/10 group-hover:border-white/40"
+                selectedColor === color.name ? "border-zinc-900 dark:border-white scale-110 shadow-md" : "border-black/15 dark:border-white/10 group-hover:border-black/40 dark:group-hover:border-white/40"
               )}
               style={{ boxShadow: selectedColor === color.name ? `0 0 20px ${color.hex}44` : 'none' }}
             >
@@ -515,7 +506,7 @@ function ThreeSixtyViewer({ images }) {
       onTouchStart={handleStart}
       onTouchMove={handleMove}
       onTouchEnd={handleEnd}
-      className="w-full aspect-[16/9] cursor-grab active:cursor-grabbing relative group rounded-2xl overflow-hidden bg-zinc-950 border border-white/5"
+      className="w-full aspect-[16/9] cursor-grab active:cursor-grabbing relative group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-950 border border-black/10 dark:border-white/5"
     >
       <canvas
         ref={canvasRef}
@@ -524,14 +515,14 @@ function ThreeSixtyViewer({ images }) {
 
       {/* Interaction Indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center gap-2">
-        <div className="flex items-center gap-4 text-white/20">
+        <div className="flex items-center gap-4 text-zinc-500 dark:text-white/20">
           <motion.div animate={{ x: [-10, 10, -10] }} transition={{ repeat: Infinity, duration: 2 }}>←</motion.div>
-          <span className="text-[10px] uppercase tracking-widest">DRAG TO ROTATE</span>
+          <span className="text-[10px] uppercase tracking-widest font-michroma">DRAG TO ROTATE</span>
           <motion.div animate={{ x: [10, -10, 10] }} transition={{ repeat: Infinity, duration: 2 }}>→</motion.div>
         </div>
-        <div className="w-32 h-[2px] bg-white/5 rounded-full overflow-hidden">
+        <div className="w-32 h-[2px] bg-black/10 dark:bg-white/5 rounded-full overflow-hidden">
           <motion.div
-            className="h-full bg-white/20"
+            className="h-full bg-zinc-800 dark:bg-white/20"
             style={{ width: `${(index / (frameCount - 1)) * 100}%` }}
           />
         </div>
@@ -555,11 +546,11 @@ function CarouselSpacing() {
         {features.map((feature, index) => (
           <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
             <div className="p-1">
-              <Card className="border-none bg-zinc-900/50 hover:bg-zinc-800/50 transition-colors cursor-pointer group">
+              <Card className="border border-black/10 dark:border-none bg-white dark:bg-zinc-900/50 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer group shadow-sm dark:shadow-none">
                 <CardContent className="flex flex-col items-start justify-end p-10 h-80">
-                  <span className="text-4xl font-black text-white/5 mb-6 group-hover:text-white/10 transition-colors">{index + 1}</span>
-                  <h3 className="text-xl font-bold mb-2 uppercase tracking-tight">{feature.title}</h3>
-                  <p className="text-sm text-white/40 leading-relaxed">{feature.desc}</p>
+                  <span className="text-4xl font-black text-black/15 dark:text-white/5 mb-6 group-hover:text-black/25 dark:group-hover:text-white/10 transition-colors font-michroma">{index + 1}</span>
+                  <h3 className="text-xl font-bold mb-2 uppercase tracking-tight text-zinc-900 dark:text-white font-michroma">{feature.title}</h3>
+                  <p className="text-sm text-zinc-600 dark:text-white/40 leading-relaxed">{feature.desc}</p>
                 </CardContent>
               </Card>
             </div>
@@ -567,8 +558,8 @@ function CarouselSpacing() {
         ))}
       </CarouselContent>
       <div className="flex justify-end gap-2 mt-8">
-        <CarouselPrevious className="static translate-y-0" />
-        <CarouselNext className="static translate-y-0" />
+        <CarouselPrevious className="static translate-y-0 border-black/15 dark:border-white/10 text-zinc-800 dark:text-white hover:bg-black/5 dark:hover:bg-white/10" />
+        <CarouselNext className="static translate-y-0 border-black/15 dark:border-white/10 text-zinc-800 dark:text-white hover:bg-black/5 dark:hover:bg-white/10" />
       </div>
     </Carousel>
   )
